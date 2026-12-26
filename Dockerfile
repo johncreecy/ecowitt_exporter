@@ -6,7 +6,7 @@
 
 # Rust and distroless are pinned by tag and digest; Dependabot (.github/dependabot.yml) bumps both.
 # runs on the build machine's own architecture and cross-compiles, so no emulation is needed
-FROM --platform=$BUILDPLATFORM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS toolchain
+FROM --platform=$BUILDPLATFORM rust:1.100-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS toolchain
 # mingw links the Windows binary; rust-lld, which comes with Rust, links the static Linux ones
 RUN apt-get update -qq \
     && apt-get install -y -qq gcc-mingw-w64-x86-64 \
