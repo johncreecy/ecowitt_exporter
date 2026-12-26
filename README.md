@@ -31,12 +31,12 @@ Prebuilt binaries for Linux (amd64, arm64, armv7) and Windows (amd64) are on the
 
 ### Docker
 
-The image is on Docker Hub, and also on `ghcr.io/johncreecy/ecowitt_exporter`:
+The image is on GitHub Container Registry:
 
 ```sh
 docker run -d --name ecowitt_exporter --restart unless-stopped \
   -p 127.0.0.1:9877:9877 -e ECOWITT_URL=http://192.168.1.50 \
-  johncreecy/ecowitt_exporter:latest
+  ghcr.io/johncreecy/ecowitt_exporter:latest
 ```
 
 `127.0.0.1:` publishes the port on this machine only. If Prometheus runs on
