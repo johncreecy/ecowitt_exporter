@@ -1,0 +1,145 @@
+[{
+	"img":	"wh51",
+	"type":	"14",
+	"name":	"Soil moisture CH1",
+	"id":	"A0001",
+	"batt":	"5",
+	"rssi":	"-80",
+	"signal":	"4",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"15",
+	"name":	"Soil moisture CH2",
+	"id":	"A0002",
+	"batt":	"5",
+	"rssi":	"-73",
+	"signal":	"4",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"16",
+	"name":	"Soil moisture CH3",
+	"id":	"A0003",
+	"batt":	"5",
+	"rssi":	"-87",
+	"signal":	"4",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"17",
+	"name":	"Soil moisture CH4",
+	"id":	"A0004",
+	"batt":	"5",
+	"rssi":	"-72",
+	"signal":	"4",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"18",
+	"name":	"Soil moisture CH5",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"19",
+	"name":	"Soil moisture CH6",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"20",
+	"name":	"Soil moisture CH7",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"21",
+	"name":	"Soil moisture CH8",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"58",
+	"name":	"Soil moisture CH9",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"59",
+	"name":	"Soil moisture CH10",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"60",
+	"name":	"Soil moisture CH11",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"61",
+	"name":	"Soil moisture CH12",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"62",
+	"name":	"Soil moisture CH13",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"63",
+	"name":	"Soil moisture CH14",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"64",
+	"name":	"Soil moisture CH15",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+},{
+	"img":	"wh51",
+	"type":	"65",
+	"name":	"Soil moisture CH16",
+	"id":	"FFFFFFFF",
+	"batt":	"9",
+	"rssi":	"--",
+	"signal":	"--",
+	"idst":	"1"
+}]

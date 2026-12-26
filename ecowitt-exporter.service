@@ -1,0 +1,26 @@
+[Unit]
+Description=Ecowitt Soil Moisture Prometheus Exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ecowitt_exporter
+# Change this to the address of your gateway
+Environment=ECOWITT_URL=http://192.168.1.50
+# Optional friendly names by channel
+#Environment="ECOWITT_NAMES=1=Back lawn,2=Roses"
+Restart=always
+RestartSec=10
+
+# Run as a transient unprivileged user
+DynamicUser=yes
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

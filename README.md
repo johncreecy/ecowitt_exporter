@@ -1,0 +1,98 @@
+# ecowitt_exporter
+
+Prometheus exporter for Ecowitt soil moisture sensors. It reads the gateway's
+local HTTP API (no cloud account needed) each time Prometheus scrapes it.
+
+I only have the soil moisture sensors at home, so they are the only ones I have
+used and tested this with so far: WH51 sensors on a GW3000B gateway, firmware
+V1.2.1. Other Ecowitt sensors are not exported.
+
+```sh
+cargo run --release -- --url http://192.168.1.50
+curl localhost:9877/metrics
+```
+
+| Flag | Environment | Default |
+| --- | --- | --- |
+| `--url` | `ECOWITT_URL` | required |
+| `--listen` | `ECOWITT_LISTEN` | `0.0.0.0:9877` |
+| `--timeout` (seconds, whole collection) | `ECOWITT_TIMEOUT` | `8` |
+| `--cache` (seconds) | `ECOWITT_CACHE` | `5` |
+| `--names` (e.g. `"1=Back lawn,2=Roses"`) | `ECOWITT_NAMES` | names set on the gateway |
+
+The endpoint has no authentication, so keep it on a trusted network, or set
+`--listen 127.0.0.1:9877` if Prometheus runs on the same machine.
+
+## Install as a systemd service
+
+Build a static Linux binary (works from macOS), then copy it and
+`ecowitt-exporter.service` to the host, after setting your gateway's address in it:
+
+```sh
+rustup target add x86_64-unknown-linux-musl
+CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
+  cargo build --release --target x86_64-unknown-linux-musl
+
+# On the host
+sudo install -m 755 ecowitt_exporter /usr/local/bin/
+sudo install -m 644 ecowitt-exporter.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now ecowitt-exporter
+```
+
+When upgrading, finish with `sudo systemctl restart ecowitt-exporter`.
+
+## Prometheus
+
+```yaml
+scrape_configs:
+  - job_name: ecowitt
+    scrape_interval: 60s
+    scrape_timeout: 10s
+    static_configs:
+      - targets: ["localhost:9877"]
+```
+
+## Grafana dashboard
+
+Import [`grafana/ecowitt-soil-moisture.json`](grafana/ecowitt-soil-moisture.json)
+with **Dashboards → New → Import**, then pick your Prometheus datasource. The
+Gateway tile expects the scrape job to be named `ecowitt`, as above.
+
+## Metrics
+
+Soil metrics have `channel` and `name` labels; `name` is the one set in the
+gateway's UI unless overridden with `--names`, and is empty if neither is set.
+Renaming a channel starts a new series in Prometheus.
+
+| Metric | Meaning |
+| --- | --- |
+| `ecowitt_soil_moisture_percent` | Soil moisture, 0-100 |
+| `ecowitt_soil_battery_level`, `_battery_volts` | Battery level (0-5) and voltage |
+| `ecowitt_soil_rssi_dbm`, `_signal_level` | Radio signal strength and bars (0-4) |
+| `ecowitt_soil_raw_ad` | Raw AD reading |
+| `ecowitt_soil_calibration_min_ad`, `_max_ad` | Configured AD values for 0% and 100% |
+| `ecowitt_soil_custom_calibration` | 1 if custom calibration is enabled |
+| `ecowitt_soil_sensor_info` | Sensor `id` and `model` per channel |
+| `ecowitt_gateway_info` | Gateway firmware version |
+| `ecowitt_up` | 0 if the gateway could not be read |
+| `ecowitt_endpoint_up` | Success per gateway API endpoint |
+| `ecowitt_collection_duration_seconds` | Time taken to read the gateway |
+
+If the gateway is unreachable, `/metrics` still answers with `ecowitt_up 0` and
+no soil values. Values the gateway reports as `--` are left out.
+
+## Development
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+The tests need no gateway: `tests/common` has a fake one that serves the
+responses in `tests/data`, captured from a GW3000B with the sensor IDs changed.
+
+## License
+
+[Apache License 2.0](LICENSE). This project is not affiliated with Ecowitt.

@@ -1,0 +1,36 @@
+{"common_list":[],"wh25":[{
+	"intemp":	"65.5",
+	"unit":	"F",
+	"inhumi":	"36%",
+	"abs":	"29.34 inHg",
+	"rel":	"29.34 inHg"
+}],"ch_soil":[{
+	"channel":	"1",
+	"name":	"",
+	"battery":	"5",
+	"voltage":	"1.60",
+	"humidity":	"76%"
+}, {
+	"channel":	"2",
+	"name":	"",
+	"battery":	"5",
+	"voltage":	"1.60",
+	"humidity":	"56%"
+}, {
+	"channel":	"3",
+	"name":	"",
+	"battery":	"5",
+	"voltage":	"1.60",
+	"humidity":	"61%"
+}, {
+	"channel":	"4",
+	"name":	"",
+	"battery":	"5",
+	"voltage":	"1.60",
+	"humidity":	"56%"
+}],"debug":[{
+	"heap":	"81496",
+	"runtime":	"3468",
+	"usr_interval":	"--",
+	"is_cnip":	false
+}]}
