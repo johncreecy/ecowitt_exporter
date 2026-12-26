@@ -23,18 +23,33 @@ curl localhost:9877/metrics
 The endpoint has no authentication, so keep it on a trusted network, or set
 `--listen 127.0.0.1:9877` if Prometheus runs on the same machine.
 
-## Install as a systemd service
+## Install
 
-Build a static Linux binary (works from macOS), then copy it and
-`ecowitt-exporter.service` to the host, after setting your gateway's address in it:
+Prebuilt binaries for Linux (amd64, arm64, armv7) and Windows (amd64) are on the
+[Releases page](https://github.com/johncreecy/ecowitt_exporter/releases), with a
+`SHA256SUMS` file to check them against.
+
+### Docker
+
+The image is on Docker Hub, and also on `ghcr.io/johncreecy/ecowitt_exporter`:
 
 ```sh
-rustup target add x86_64-unknown-linux-musl
-CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
-  cargo build --release --target x86_64-unknown-linux-musl
+docker run -d --name ecowitt_exporter --restart unless-stopped \
+  -p 127.0.0.1:9877:9877 -e ECOWITT_URL=http://192.168.1.50 \
+  johncreecy/ecowitt_exporter:latest
+```
 
-# On the host
-sudo install -m 755 ecowitt_exporter /usr/local/bin/
+`127.0.0.1:` publishes the port on this machine only. If Prometheus runs on
+another host, publish on that machine's LAN address instead. `latest` is the
+newest release and `edge` is the newest build of `main`.
+
+### systemd
+
+Set your gateway's address in `ecowitt-exporter.service`, then copy it and the
+binary to the host:
+
+```sh
+sudo install -m 755 ecowitt_exporter-linux-amd64 /usr/local/bin/ecowitt_exporter
 sudo install -m 644 ecowitt-exporter.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now ecowitt-exporter
@@ -84,10 +99,12 @@ no soil values. Values the gateway reports as `--` are left out.
 
 ## Development
 
+`cargo test` runs the tests. These need only Docker, and are what CI runs:
+
 ```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
+scripts/build.sh test       # fmt, clippy, tests and the dependency check
+scripts/build.sh binaries   # every release binary into ./out
+scripts/build.sh image      # runtime image for this machine
 ```
 
 The tests need no gateway: `tests/common` has a fake one that serves the

@@ -7,6 +7,12 @@ use tiny_http::{Header, Method, Request, Response, Server};
 use ecowitt_exporter::collector::{Collector, Snapshot};
 use ecowitt_exporter::exporter;
 
+/// Set by the release build, see the Dockerfile.
+const VERSION: &str = match option_env!("ECOWITT_EXPORTER_VERSION") {
+    Some(version) => version,
+    None => env!("CARGO_PKG_VERSION"),
+};
+
 const DEFAULT_LISTEN: &str = "0.0.0.0:9877";
 const DEFAULT_TIMEOUT_SECS: u64 = 8;
 const MAX_TIMEOUT_SECS: u64 = 300;
@@ -20,7 +26,7 @@ const TEXT_CONTENT_TYPE: &str = "text/plain; charset=utf-8";
 
 /// Prometheus exporter for Ecowitt soil moisture sensors.
 #[derive(Parser)]
-#[command(version)]
+#[command(version = VERSION)]
 struct Args {
     /// Base URL of the Ecowitt gateway, e.g. http://192.168.1.50
     #[arg(long, env = "ECOWITT_URL")]
