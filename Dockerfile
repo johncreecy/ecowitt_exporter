@@ -26,9 +26,10 @@ RUN cargo install --locked cargo-deny@0.22.3
 FROM toolchain AS base
 COPY . .
 
+# sharing=locked: the image's platforms build in parallel, and cargo can't share a registry being filled
 FROM base AS test
 COPY --from=cargo-deny /usr/local/cargo/bin/cargo-deny /usr/local/cargo/bin/
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=ecowitt-target,target=/cache/target \
     export CARGO_TARGET_DIR=/cache/target \
     && cargo fmt --check \
@@ -44,7 +45,7 @@ ARG VERSION=dev
 ARG COMMIT=unknown
 # shown by --version
 ENV ECOWITT_EXPORTER_VERSION="${VERSION} (${COMMIT})"
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,id=ecowitt-target,target=/cache/target \
     ext=""; \
     case "${TARGETOS}/${TARGETARCH}${TARGETVARIANT}" in \
