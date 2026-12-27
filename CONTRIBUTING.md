@@ -1,27 +1,30 @@
 # Contributing
 
-This is a small hobby project. Issues are welcome. For pull requests, please open an issue first so we can talk about it before you spend time on it.
+Bug reports, ideas and changes are welcome in [Issues](https://github.com/johncreecy/ecowitt_exporter/issues). For a larger change, open an issue first, so the idea can be agreed on before you spend time on the code.
 
-## Bugs and ideas
-
-Open an issue and say what you expected and what happened. If something is missing from the metrics, include the output of `curl -s http://<gateway>/get_livedata_info` and your gateway model. Remove sensor IDs, names and addresses you would rather not share.
+If something is missing from the metrics, include your gateway model and the output of `curl -s http://<gateway>/get_livedata_info`. Remove sensor IDs, names and addresses you would rather not share.
 
 For a security problem, do not open an issue. Report it privately, see [SECURITY.md](SECURITY.md).
 
-## Pull requests
+## AI tools
 
-- Keep it small and focused on one change.
-- Add or update a test when behavior changes.
-- Run the checks before you send it. They run in a container, so you only need Docker:
+Using AI tools to write a change is fine, the maintainer does the same, see [How it is built](README.md#how-it-is-built). The same principles apply to every change, whoever or whatever wrote it:
 
-  ```bash
-  scripts/build.sh test
-  ```
+- A human drives the design, and knows why the change is made and what it does.
+- A human has read and refined every line, and can explain it.
+- It has been validated: the checks below pass, and a change to what the exporter reads or reports has been tried against a real gateway.
+- It is small and focused, and written like the code around it.
 
-  It runs `cargo fmt`, `cargo clippy`, `cargo test` and `cargo deny`. The tests use a fake gateway, so you do not need an Ecowitt device.
+A change that was generated and sent without being read, run and tested may be closed without a review.
 
-I look at things when I have time, and I may decline a change that does not fit the project.
+## Before you send a change
+
+`scripts/build.sh test` runs what CI runs: fmt, clippy, the tests and the dependency check. It only needs Docker.
+
+- A new behavior comes with a test. Tests go in `tests/`, and use the fake gateway in `tests/common`.
+- Keep real sensor IDs, IP addresses and names out of the change, including the responses in `tests/data`.
+- A flag or metric that is new or changed is explained in the README.
 
 ## License
 
-By contributing you agree that your work is released under the [Apache License 2.0](LICENSE).
+ecowitt_exporter is licensed under the [Apache License 2.0](LICENSE). A change you send is licensed under it too.

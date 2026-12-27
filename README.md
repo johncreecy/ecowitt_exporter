@@ -41,7 +41,7 @@ docker run -d --name ecowitt_exporter --restart unless-stopped \
 
 `127.0.0.1:` publishes the port on this machine only. If Prometheus runs on
 another host, publish on that machine's LAN address instead. `latest` is the
-newest release and `edge` is the newest build of `main`.
+newest release.
 
 ### systemd
 
@@ -109,6 +109,15 @@ scripts/build.sh image      # runtime image for this machine
 
 The tests need no gateway: `tests/common` has a fake one that serves the
 responses in `tests/data`, captured from a GW3000B with the sensor IDs changed.
+
+## How it is built
+
+AI tooling is used heavily in the development of this project. The maintainer
+still drives the design, reviews and refines every set of changes, and validates
+them against the Ecowitt gateway and soil sensors in the maintainer's own yard.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for sending a change, and how AI tools fit
+in.
 
 ## License
 
